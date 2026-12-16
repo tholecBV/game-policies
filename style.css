@@ -16,3 +16,16 @@ a:hover{color:#ae3429;text-decoration:underline}
 .card{background:white;padding:1.35rem;border:1px solid #d5dadf;border-radius:1rem;margin-top:1rem}
 span{color:#3149b3;font-size:1.5rem}
 footer{padding:1.6rem 0 3rem;border-top:1px solid #d5dadf;font-size:.95rem}
+nav{flex-wrap:wrap}
+nav [aria-current=page]{color:#3149b3;text-decoration:underline}
+.related{margin-top:2rem;padding-top:1.4rem;border-top:1px solid #d5dadf}
+.notices{margin:2rem 0}
+.notices details{background:white;border:1px solid #d5dadf;border-radius:1rem;margin-top:1rem}
+.notices summary{display:grid;grid-template-columns:1fr auto;column-gap:1rem;padding:1.15rem 1.35rem;align-items:center;cursor:pointer;border-radius:1rem;list-style:none}
+.notices summary::-webkit-details-marker{display:none}
+.notices summary::after{content:"";grid-area:1/2/3/3;width:.55rem;height:.55rem;border:solid #3149b3;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.notices [open] summary::after{transform:rotate(225deg)}
+.notices summary:hover,.notices [open] summary{color:#3149b3}
+.notices small{grid-column:1;color:#505d74;font-size:.95rem}
+.notices pre{margin:0 1.35rem 1.35rem;padding:1rem .5rem 0 0;border-top:1px solid #d5dadf;font:1rem/1.55 system-ui,sans-serif;max-height:60vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{.notices pre{max-height:none;overflow:visible}}
