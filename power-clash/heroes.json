@@ -1,0 +1,11 @@
+{
+  "heroes": {
+    "Bazooka":    { "enabled": true },
+    "Thunder":    { "enabled": true },
+    "Motorcycle": { "enabled": true },
+    "Valkyrie":   { "enabled": true },
+    "Crane":      { "enabled": true },
+    "Portal":     { "enabled": true },
+    "Glitch":     { "enabled": true }
+  }
+}
