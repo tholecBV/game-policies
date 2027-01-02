@@ -42,7 +42,6 @@
     <h1 id="title">Room invitation</h1>
     <div id="invite" hidden>
       <strong id="code"></strong>
-      <p id="redirect">Google Play will open in 3 seconds. Already installed?</p>
       <a id="open">Open in Power Clash</a>
       <p>After installing, tap the invitation again or enter this room code in the game.</p>
     </div>
@@ -54,19 +53,9 @@
     if (match && !location.hash) {
       document.getElementById("title").textContent = "Room code";
       document.getElementById("code").textContent = match[1];
-      const launch = document.getElementById("open");
-      const store = document.getElementById("store");
-      launch.href = "powerclash://join/" + match[1];
+      document.getElementById("open").href = "powerclash://join/" + match[1];
       document.getElementById("invite").hidden = false;
-      // Older releases only understand the custom link. Give them a chance to open it.
-      const timer = setTimeout(() => location.replace(store.href), 3000);
-      function stopRedirect() {
-        clearTimeout(timer);
-        document.getElementById("redirect").hidden = true;
-      }
-      launch.addEventListener("click", stopRedirect);
-      store.addEventListener("click", stopRedirect);
-      window.addEventListener("pagehide", stopRedirect);
+      location.replace(document.getElementById("store").href);
     } else {
       document.getElementById("title").textContent = "Invalid invitation. Ask the host for a new link.";
     }
